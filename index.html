@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Loading...</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: #111;
+        color: #fff;
+        font-family: sans-serif;
+    }
+    #status {
+        margin-top: 20px;
+        font-size: 18px;
+    }
+    #bar-container {
+        width: 400px;
+        height: 20px;
+        background: #333;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    #bar {
+        height: 100%;
+        width: 0%;
+        background: #4caf50;
+        transition: width 0.3s;
+    }
+</style>
+</head>
+<body>
+<h1>Loading Server...</h1>
+<div id="bar-container"><div id="bar"></div></div>
+<div id="status">Connecting...</div>
+
+<script>
+    var filesTotal = 0;
+    var filesDone = 0;
+
+    function updateBar() {
+        var pct = filesTotal > 0 ? (filesDone / filesTotal) * 100 : 0;
+        document.getElementById("bar").style.width = pct + "%";
+    }
+
+    NumDownloadables = function(num) {
+        filesTotal = num;
+        filesDone = 0;
+        updateBar();
+    }
+
+    DownloadingFile = function(fileName) {
+        filesDone++;
+        document.getElementById("status").innerText = "Downloading: " + fileName;
+        updateBar();
+    }
+
+    DownloadingModule = function(moduleName) {
+        document.getElementById("status").innerText = "Loading module: " + moduleName;
+    }
+
+    LoadingFailed = function(reason, reasonAdd) {
+        document.getElementById("status").innerText = "Failed: " + reason + " " + reasonAdd;
+    }
+</script>
+</body>
+</html>
